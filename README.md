@@ -6,6 +6,7 @@ to that directory, so a Renovate bump rebuilds just that image.
 
 | Image                                  | Upstream                                                      | Notes                                   |
 | -------------------------------------- | ------------------------------------------------------------- | --------------------------------------- |
+| `ghcr.io/csobrinho/basalt`             | [jesdga95/basalt](https://github.com/jesdga95/basalt)         | sm_120 (RTX 5090); no upstream image    |
 | `ghcr.io/csobrinho/wolf-nvidia-driver` | [games-on-whales/gow](https://github.com/games-on-whales/gow) | tags: Talos release + its NVIDIA driver |
 
 ## Layout
