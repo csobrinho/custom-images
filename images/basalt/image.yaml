@@ -2,4 +2,4 @@
 # tag; upstream publishes no image. Published as ghcr.io/csobrinho/basalt:<version>.
 upstream: jesdga95/basalt
 # renovate: datasource=github-releases depName=jesdga95/basalt
-version: v0.8.0
+version: v0.9.0
