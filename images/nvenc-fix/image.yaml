@@ -1,0 +1,8 @@
+# LD_PRELOAD shim that makes NVENC work in containers seeing one of several host GPUs (NVIDIA
+# driver >= 570 enumerates every host GPU and fails on the ones it can't open). Upstream is the
+# bare C file; the Dockerfile here compiles it. Published as ghcr.io/csobrinho/nvenc-fix:<version>,
+# holding only /libnvenc_fix.so, for homelab to mount as an image volume.
+upstream: flexgrip/nvidia-gpu-enumeration
+ref: 1475091ae9e8fb23cc22d565adf932a488d00bcd
+version: 1475091
+prepare: cp "$GITHUB_WORKSPACE/images/nvenc-fix/Dockerfile" .

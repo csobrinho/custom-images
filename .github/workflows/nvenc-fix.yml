@@ -1,0 +1,32 @@
+name: nvenc-fix
+
+# Only this image's inputs trigger a build: a Renovate bump of images/nvenc-fix/ (its gcc base)
+# rebuilds this image and nothing else. PRs build without pushing; main pushes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - images/nvenc-fix/**
+      - .github/workflows/nvenc-fix.yml
+      - .github/workflows/build-image.yml
+  pull_request:
+    paths:
+      - images/nvenc-fix/**
+      - .github/workflows/nvenc-fix.yml
+      - .github/workflows/build-image.yml
+
+concurrency:
+  group: nvenc-fix-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-image.yml
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    with:
+      image: nvenc-fix
